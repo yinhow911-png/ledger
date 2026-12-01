@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收支表</title>
+<meta name="apple-mobile-web-app-title" content="收支表">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#eceff0;color:#555}
+img{width:96px;height:96px;border-radius:22px;margin-bottom:16px}
+a{color:#2a8f9c;font-weight:600}
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<div id="msg">正在打開收支表…</div>
+<p><a id="go" href="https://script.google.com/macros/s/AKfycbyYHzz_K9yMgWjJ7p2mCCdfTeaEboWMZyk7NlFSbRac2xuLMjuKJPfNuA27StD2idXchQ/exec">沒有自動跳轉請點這裡</a></p>
+<script>
+// 網址帶 ?add 時：停在這頁讓使用者「加入主畫面」，並把網址改回不帶 ?add（主畫面存的就是會自動跳轉的網址）
+// 平常（從主畫面點開）：直接跳到收支表
+if (location.search.indexOf('add') >= 0) {
+  history.replaceState(null, '', location.pathname);
+  document.getElementById('msg').innerHTML = '請按 Safari 下方的「分享」→「加入主畫面」<br>名稱用「收支表」即可';
+} else {
+  setTimeout(function(){ location.replace(document.getElementById('go').href); }, 300);
+}
+</script>
+</body>
+</html>
